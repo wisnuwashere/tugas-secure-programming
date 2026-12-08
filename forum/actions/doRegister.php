@@ -12,14 +12,9 @@ $email            = trim($_POST['email'] ?? '');
 $password         = $_POST['password'] ?? '';
 $confirm_password = $_POST['confirm-password'] ?? '';
 
-if ($username === '') {
-    $_SESSION['error_message'] = 'Username must be filled.';
-    header('Location: ../register.php');
-    exit();
-}
-
-if (strlen($username) > 50) {
-    $_SESSION['error_message'] = 'Username must not exceed 50 characters.';
+$usernameError = validate_username($username, 3, 50);
+if ($usernameError !== null) {
+    $_SESSION['error_message'] = $usernameError;
     header('Location: ../register.php');
     exit();
 }

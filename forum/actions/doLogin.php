@@ -17,6 +17,13 @@ if ($username === '' || $pass === '') {
     exit();
 }
 
+$usernameError = validate_username($username, 1, 50);
+if ($usernameError !== null) {
+    $_SESSION['Login_error'] = $usernameError;
+    header('Location: ../login.php');
+    exit();
+}
+
 try {
     $check_query = 'SELECT `id`, `username`, `email`, `password_hash` FROM `users` WHERE `username` = ? LIMIT 1';
     $userCheck   = $pdo->prepare($check_query);

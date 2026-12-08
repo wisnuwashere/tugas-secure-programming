@@ -23,7 +23,7 @@ redirect_if_logged_in($pdo);
         <table>
             <tr>
                 <td><label for="username">Username:<br></label></td>
-                <td><input type="text" id="username" name="username" required></td>
+                <td><input type="text" id="username" name="username" minlength="3" maxlength="50" required></td>
             </tr> 
 
             <tr>

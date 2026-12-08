@@ -22,7 +22,7 @@ redirect_if_logged_in($pdo);
       <form action="actions/doLogin.php" method="POST">
         <div class="form-register">
           <label for="username">Username:</label>
-          <input type="text" id="username" name="username" required>
+          <input type="text" id="username" name="username" maxlength="50" required>
         </div>
 
         <div class="form-group">
