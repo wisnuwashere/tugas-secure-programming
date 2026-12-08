@@ -36,3 +36,22 @@ function validate_username(string $username, int $min = 3, int $max = 50): ?stri
 
     return null;
 }
+function getUserPostCount(PDO $pdo, int $userId): int
+{
+    if ($userId <= 0) {
+        return 0;
+    }
+
+    $stmt = $pdo->prepare(
+        'SELECT COUNT(p.id) AS total_posts
+         FROM `users` u
+         LEFT JOIN `posts` p ON p.user_id = u.id
+         WHERE u.id = ?
+         GROUP BY u.id
+         LIMIT 1'
+    );
+    $stmt->execute([$userId]);
+    $row = $stmt->fetch(PDO::FETCH_ASSOC);
+
+    return $row ? (int) $row['total_posts'] : 0;
+}

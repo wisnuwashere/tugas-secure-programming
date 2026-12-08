@@ -1,12 +1,17 @@
+<?php
+require_once __DIR__ . '/../../includes/function.php';
+$user = current_user($pdo);
+?>
+
 <aside class="post-user">
     <img src="avatar.png" alt="User avatar">
-    <h3 class="post-username">Neko_senpai</h3>
+    <h3 class="post-username"><?php echo htmlspecialchars($user['username'] ?? '', ENT_QUOTES, 'UTF-8'); ?></h3>
 
     <span class="user-rank">Member</span>
 
     <div class="user-stats">
-        <span>Posts: 124</span>
-        <span>Joined: Oct 2026</span>
+        <span>Total Posts: <?php echo htmlspecialchars((string) getUserPostCount($pdo, (int) ($user['id'] ?? 0)), ENT_QUOTES, 'UTF-8') ?></span><br>
+        <span>Date Joined: <?php echo htmlspecialchars($user['created_at'] ?? '', ENT_QUOTES, 'UTF-8'); ?></span>
     </div>
 </aside>
 
