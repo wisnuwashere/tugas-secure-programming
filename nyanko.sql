@@ -25,9 +25,10 @@ CREATE TABLE `users` (
     `username`      VARCHAR(50)     NOT NULL,
     `email`         VARCHAR(100)    NOT NULL,
     `password_hash` VARCHAR(255)    NOT NULL,
-    `avatar`        VARCHAR(255)    NOT NULL DEFAULT 'default_avatar.png',
-    `bio`           TEXT            NULL,
-    `created_at`    TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    `avatar`         VARCHAR(255)    NOT NULL DEFAULT 'default_avatar.png',
+    `bio`            TEXT            NULL,
+    `remember_token` VARCHAR(64)     NULL DEFAULT NULL,
+    `created_at`     TIMESTAMP       NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
     PRIMARY KEY (`id`),
     UNIQUE KEY `uq_username` (`username`),

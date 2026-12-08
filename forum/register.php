@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/function.php';
+redirect_if_logged_in($pdo);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -13,7 +18,7 @@
 
     <main>
       
-      <form action="register.php" method="POST">
+      <form action="actions/doRegister.php" method="POST">
         
         <table>
             <tr>
@@ -37,9 +42,19 @@
             </tr>
 
             <tr>
-                <td colspan="2"><button type="submit">Register</button></td>
+                <td colspan="2">
+                    <button type="submit">Register</button>
+                    <a href="login.php">Login</a>
+                </td>
             </tr>
         </table>   
+
+        <?php if (isset($_SESSION['error_message'])): ?>
+          <div id="error-message"><?php echo e($_SESSION['error_message']); unset($_SESSION['error_message']); ?></div>
+        <?php endif; ?>
+        <?php if (isset($_SESSION['success_message'])): ?>
+          <div id="success-message"><?php echo e($_SESSION['success_message']); unset($_SESSION['success_message']); ?></div>
+        <?php endif; ?>
 
       </form>
 

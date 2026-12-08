@@ -2,9 +2,15 @@
 <header class="header">
     <nav>
       <ul class="nav">
-        <li><a href="#">Home</a></li>
-        <li><a href="#">User</a></li>
-        <li><a href="#">Log Out</a></li>
+        <?php if (isset($_SESSION['user_id'])): ?>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="profile.php">User</a></li>
+          <li><a href="logout.php">Log Out</a></li>
+        <?php else: ?>
+          <li><a href="index.php">Home</a></li>
+          <li><a href="login.php">Login</a></li>
+          <li><a href="register.php">Register</a></li>
+        <?php endif; ?>
       </ul>
     </nav>
 

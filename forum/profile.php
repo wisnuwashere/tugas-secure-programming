@@ -1,3 +1,8 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+require_once __DIR__ . '/includes/function.php';
+$currentUser = require_login($pdo);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -32,10 +37,10 @@
 
             <h3>Profile Information</h3>
 
-            <p><strong>Username:</strong> JohnDoe</p>
-            <p><strong>Email:</strong> whatever@gmail.com</p>
-            <p><strong>Member Since:</strong> January 2023</p>
-            <p><strong>Bio:</strong> Just a cat lover sharing my thoughts and creations with the world!</p>
+            <p><strong>Username:</strong> <?php echo e($currentUser['username']); ?></p>
+            <p><strong>Email:</strong> <?php echo e($currentUser['email']); ?></p>
+            <p><strong>Member Since:</strong> <?php echo e(date('F Y', strtotime($currentUser['created_at']))); ?></p>
+            <p><strong>Bio:</strong> <?php echo e($currentUser['bio'] ?: 'No bio yet.'); ?></p>
             <p><strong>Rank:</strong> Member</p>
 
         </section>

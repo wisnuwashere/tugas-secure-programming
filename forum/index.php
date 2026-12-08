@@ -1,3 +1,7 @@
+<?php
+require_once __DIR__ . '/includes/auth.php';
+$currentUser = require_login($pdo);
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
